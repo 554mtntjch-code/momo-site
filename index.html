@@ -164,7 +164,7 @@ body.reduce-motion .card{transition:none}
 </div></div>
 <div class="overlay" id="cover">
  <h1>星环防线</h1><div class="sub">3D 塔防守家 · 守住星核水晶</div>
- <div class="rules"><b>塔只能建在星环槽位上</b>，转环决定射界；相邻塔触发<b>星链共鸣</b>互相点亮<br>速射 / 重炮 / 寒冰三塔，点塔升级、卖塔、放雷击；提前连开奖励递增<br>共 12 波，Boss「裂环者·噬星」会拆塔。选塔点空槽建造，Q/E 转环</div>
+ <div class="rules"><b>塔只能建在星环槽位上</b>，转环决定射界<br>相邻塔触发<b>星链共鸣</b>，互相点亮<br>速射 / 重炮 / 寒冰三塔，点塔可升级、卖塔、放雷击<br>提前连开下一波，奖励递增<br>共 12 波，Boss「裂环者·噬星」会拆塔<br>选塔后点空槽建造，Q/E 转环</div>
  <div id="mapRow"><button class="diffbtn sel" data-m="island"> 星环岛</button><button class="diffbtn" data-m="canyon"> 双星峡谷</button></div>
  <div id="bestLine" style="margin-top:10px;opacity:.85;font-size:14px"></div><div id="seedLine" style="opacity:.75;font-size:13px"></div><div id="diffRow"><button class="diffbtn" data-d="easy"> 简单</button><button class="diffbtn sel" data-d="normal"> 普通</button><button class="diffbtn" data-d="hard"> 困难</button></div>
  <button class="bigbtn" id="startBtn">开始守卫</button>
@@ -884,6 +884,10 @@ function waveAdvice(w){
  if(w>=4)return "坦克有护盾：重炮破盾，寒冰控场";
  if(w>=2)return "疾行怪快：寒冰减速或转环提前对准";
  return "刺球会撞停塔：塔分散在环上更稳";}
+var SVG_PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.5" height="14" rx="1" fill="#fff"/><rect x="13.5" y="5" width="4.5" height="14" rx="1" fill="#fff"/></svg>';
+var SVG_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#8be9c9"/></svg>';
+var SVG_SOUND='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4H4z" fill="#fff"/><path d="M15 9q3 3 0 6 M17.5 6.5q5 5.5 0 11" fill="none" stroke="#7ad7ff" stroke-width="2"/></svg>';
+var SVG_MUTE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4H4z" fill="#8d94a8"/><path d="M15 9l6 6M21 9l-6 6" stroke="#ff8fb0" stroke-width="2.2"/></svg>';
 function syncUI(){
  if(syncUI._g!==G.gold){syncUI._g=G.gold;$("gold").textContent=G.gold;}
  if(syncUI._l!==G.lives){syncUI._l=G.lives;$("lives").textContent=G.lives;}
@@ -902,7 +906,7 @@ function syncUI(){
   wb.textContent=wb.disabled?(" 第 "+G.wave+" 波 · 剩 "+remain+" 敌"):(" 连开第 "+(G.wave+1)+" 波 +金"+nb+(G.chain?"（已连开×"+G.chain+"）":""));}
  else if(G.wave>=12&&!G.endless){wb.disabled=true;wb.textContent="全部波次完成";}
  else{wb.disabled=false;wb.textContent=" 开始第 "+(G.wave+1)+" 波"+((G.wave+1)%12===0?" Boss":"");}
- $("pauseBtn").innerHTML=G.paused?SVG_PLAY:SVG_PAUSE;$("pauseBtn").setAttribute("aria-pressed",G.paused?"true":"false");
+ $("pauseBtn").innerHTML=(G.paused?SVG_PLAY:SVG_PAUSE)||"";$("pauseBtn").setAttribute("aria-label",G.paused?"继续":"暂停");$("pauseBtn").setAttribute("aria-pressed",G.paused?"true":"false");
  $("pauseVeil").style.display=G.paused?"flex":"none";
  var hintEl=$("hint");
  hintEl.style.display=((G.waveActive&&G.wave%12===0&&G.wave>0)||G.wave>=4)?"none":""; // Boss波/3波后隐藏教学hint
@@ -1667,10 +1671,6 @@ window.__bloomResize=bloom.resize;refreshNext();syncUI();
 
 // ---------- 星链共鸣：环上相邻槽位互相点亮 ----------
 var kbSlot=0;
-var SVG_PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.5" height="14" rx="1" fill="#fff"/><rect x="13.5" y="5" width="4.5" height="14" rx="1" fill="#fff"/></svg>';
-var SVG_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#8be9c9"/></svg>';
-var SVG_SOUND='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4H4z" fill="#fff"/><path d="M15 9q3 3 0 6 M17.5 6.5q5 5.5 0 11" fill="none" stroke="#7ad7ff" stroke-width="2"/></svg>';
-var SVG_MUTE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4H4z" fill="#8d94a8"/><path d="M15 9l6 6M21 9l-6 6" stroke="#ff8fb0" stroke-width="2.2"/></svg>';
 var WHISPERS=["它们沿星尘之路来了。转环，别让射界空着。","疾行的影子……寒冰能拖住它们。","星尘在震。把塔连成星链，互相点亮。","重甲逼近——重炮的溅射是答案。","刺球会撞环。分散站位，别堆一侧。","治疗者混在队伍里，先杀它。","环的相位决定生死。提前转。","它们学聪明了，护盾在发光。","金币要花在刀刃上：升级比堆塔更值。","星核在发烫……它们的主力要来了。","最后一波护送队——裂环者就在后面。","它来了。守住我。"];
 function towerAtSlot2(slot){for(var i=0;i<G.towers.length;i++)if(G.towers[i].slot===slot)return G.towers[i];return null;}
 function resonanceFor(type,slot,extraType,extraSlot){
@@ -1782,7 +1782,7 @@ function applyLang(){var en=SETTINGS.lang==="en";
  var sub=document.querySelector("#cover .sub"),rules=document.querySelector("#cover .rules");
  if(en){sub.textContent=I18N.en.sub;rules.innerHTML=I18N.en.rules;$("startBtn").textContent=I18N.en.start;}
  else{sub.textContent="3D 塔防守家 · 守住星核水晶";
-  rules.innerHTML="<b>塔只能建在星环槽位上</b>，转环决定射界；相邻塔触发<b>星链共鸣</b>互相点亮<br>速射 / 重炮 / 寒冰三塔，点塔升级、卖塔、放雷击；提前连开奖励递增<br>共 12 波，Boss「裂环者·噬星」会拆塔。选塔点空槽建造，Q/E 转环";
+  rules.innerHTML="<b>塔只能建在星环槽位上</b>，转环决定射界<br>相邻塔触发<b>星链共鸣</b>，互相点亮<br>速射 / 重炮 / 寒冰三塔，点塔可升级、卖塔、放雷击<br>提前连开下一波，奖励递增<br>共 12 波，Boss「裂环者·噬星」会拆塔<br>选塔后点空槽建造，Q/E 转环";
   $("startBtn").textContent="开始守卫";}
  var lb=$("langBtn2");if(lb)lb.textContent=en?"中文":"EN";
  document.documentElement.lang=en?"en":"zh-CN";}

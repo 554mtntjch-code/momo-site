@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>星环防线3D · 塔防守家</title>
+<title>星环防线3D · 转环塔防｜免费在线玩</title>
 <meta name="description" content="3D塔防守家网页游戏：3种塔、4种敌人、12波+Boss，守住星核水晶">
 <meta name="theme-color" content="#0b1026">
-<meta property="og:title" content="星环防线3D · 塔建在星环上，转环决定射界">
+<meta property="og:title" content="星环防线3D · 转环塔防｜免费在线玩">
+<meta name="twitter:title" content="星环防线3D · 转环塔防｜免费在线玩">
 <meta property="og:description" content="把塔连成星链共鸣、旋转星环布防的3D塔防。12波+命名Boss，每日种子，链接即玩。">
 <meta property="og:type" content="website"><meta property="og:url" content="https://momo.cmd.page/"><meta property="og:image" content="https://momo.cmd.page/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://momo.cmd.page/og.png">
 <link rel="canonical" href="https://momo.cmd.page/">
@@ -207,6 +208,80 @@ body.reduce-motion .card{transition:none}
 #endSeed{margin-top:14px;font-size:clamp(18px,4vw,24px);font-weight:900;color:#ffd166;letter-spacing:1px}
 #endSub{margin-top:12px;font-size:14.5px;line-height:1.75;opacity:.88}
 @media(max-width:560px){#endCard{padding:18px 16px 14px}#endLeaks .leakChip{font-size:15px;padding:4px 12px}}
+
+/* v10 竖屏布局：HUD 单行+右侧按钮栏，塔卡紧凑网格，场景占满可用区 */
+@media(pointer:coarse){.kbdHint{display:none!important}}
+@media(max-width:560px){
+ .kbdHint{display:none!important}
+ /* 顶栏单行：资源 pill + 加速/暂停/静音；复位/图鉴/设置收进右侧竖栏，不再折行挤场景 */
+ .hud{flex-wrap:nowrap;top:calc(env(safe-area-inset-top) + 6px);left:6px;right:6px;gap:4px}
+ .hud .spacer{display:block}
+ .pill{font-size:12px;padding:5px 8px}
+ .iconbtn{width:38px;height:38px;font-size:13px;flex:none}
+ #qualityBtn{display:none}
+ #camBtn,#codexBtn,#setBtn{position:absolute;right:0;width:38px!important;height:38px!important;padding:0!important}
+ #camBtn{top:calc(100% + 6px);font-size:0!important}
+ #codexBtn{top:calc(100% + 50px)}
+ #setBtn{top:calc(100% + 94px)}
+ /* 开波区左移避开右栏；hint 允许两行，星核/Boss 由 layoutPortrait 跟随实际高度 */
+ #wavebar{top:calc(env(safe-area-inset-top) + 50px);left:calc(50% - 22px);width:max-content;max-width:calc(100vw - 100px)}
+ #waveBtn{font-size:16px;padding:9px 20px}
+ #hint{display:block;margin-top:5px;font-size:11.5px;line-height:1.35;padding:4px 12px;border-radius:14px;max-width:calc(100vw - 100px)}
+ #crystalLine{left:calc(50% - 22px);width:max-content;max-width:calc(100vw - 100px);font-size:11.5px;padding:4px 12px;border-radius:14px;line-height:1.35;text-align:center}
+ #bossbar{left:calc(50% - 22px);width:min(520px,calc(100vw - 100px))}
+ #settings{top:calc(env(safe-area-inset-top) + 50px)}
+ #coach{top:calc(env(safe-area-inset-top) + 176px);left:calc(50% - 22px);max-width:calc(100vw - 100px)}
+ #toast{font-size:24px;max-width:94vw}
+ /* 底部：塔卡紧凑网格（图标+名+详细 / 数值 / 价格），高度约 70px，详细展开为浮层不顶场景 */
+ #dock{left:6px;right:6px;bottom:calc(env(safe-area-inset-bottom) + 6px);gap:6px;align-items:flex-end}
+ .card{position:relative;min-width:0;display:grid;grid-template-columns:20px minmax(0,1fr) auto;grid-template-areas:"ico nm detail" "core core core" "cost cost cost" "detail2 detail2 detail2";align-items:center;column-gap:4px;row-gap:1px;padding:6px;border-radius:14px;text-align:left}
+ .card .ico{grid-area:ico;font-size:20px;line-height:1}
+ .card .ico img{width:20px;height:20px;display:block}
+ .card .nm{grid-area:nm;font-size:12.5px;margin:0;white-space:nowrap;overflow:hidden}
+ .card .core{grid-area:core;font-size:10px;letter-spacing:-.2px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .card .cost{grid-area:cost;font-size:12.5px;margin:0}
+ .card .detailBtn{grid-area:detail;margin:0;padding:2px 7px;font-size:10.5px;min-height:26px;white-space:nowrap}
+ .card .cardDetail{grid-area:detail2;margin:2px 0 0}.card .ds{font-size:11px}.card .dps{font-size:11px}
+ .card.sel{transform:translateY(-3px)}
+ /* 转环条/示范/共鸣预览：贴着塔卡上方，宽度按内容不被 left:50% 压窄 */
+ #ringBar{bottom:calc(env(safe-area-inset-bottom) + 84px);gap:6px}
+ #ringBar button{padding:8px 14px;font-size:14px;min-height:40px}
+ #ringPhase{padding:6px 10px;font-size:12px}
+ #ringDemo{bottom:calc(env(safe-area-inset-bottom) + 130px);width:max-content;max-width:94vw;font-size:12.5px;padding:7px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #resPreview{bottom:calc(env(safe-area-inset-bottom) + 130px);width:max-content;max-width:94vw}
+ body.panel-open #ringDemo{display:none!important}
+ /* 塔面板：按钮可换行但不横向溢出，高度由 layoutPortrait 给转环条让位 */
+ #panel{padding:8px 10px calc(env(safe-area-inset-bottom) + 8px);gap:6px;max-height:34vh}
+ #panelInfo{font-size:13px}
+ #panel button{padding:8px 11px;font-size:13px;min-height:38px}
+ /* 封面/结算：可滚动、按钮不重叠，键盘提示已隐藏 */
+ #cover{overflow-y:auto;scrollbar-width:none;padding:16px 14px calc(env(safe-area-inset-bottom) + 16px)}#cover::-webkit-scrollbar,#end::-webkit-scrollbar{display:none}
+ #cover .rules{font-size:12px}
+ #mapRow,#diffRow{margin-top:10px;flex-wrap:wrap;justify-content:center}
+ .diffbtn{padding:8px 16px;font-size:14px;min-height:40px}
+ .bigbtn{margin-top:14px;padding:13px 44px;font-size:19px;max-width:92vw}
+ .moreGames{margin-top:12px;font-size:12px;line-height:2}
+ .moreGames a{padding:5px 11px;margin:2px}
+ #end{overflow-y:auto;scrollbar-width:none}
+ #end .bigbtn{display:block;margin:12px auto 0;padding:13px 30px;font-size:18px}
+}
+@media(max-width:380px){.card .nm{font-size:11.5px}.card .detailBtn{padding:2px 6px}}
+@media(max-width:560px) and (max-height:700px){
+ #end{justify-content:flex-start;padding:12px}
+ #endCard{padding:14px 14px 10px}
+ #endCard h1{font-size:28px}
+ #endBig{font-size:40px;margin-top:2px}
+ #endStats{font-size:19px}
+ #endLeaks{margin-top:8px;font-size:15px}
+ #endSeed{margin-top:8px;font-size:17px}
+ #endSub{font-size:13px;line-height:1.55}
+ #end .bigbtn{margin-top:9px;padding:11px 28px;font-size:17px}
+ #end .moreGames{margin-top:9px;line-height:1.9}
+ #cover h1{font-size:30px}
+ #cover .sub{font-size:13px;margin:4px 0 6px}
+ #cover .rules{font-size:11.5px;padding:7px 10px;line-height:1.5}
+ .bigbtn{padding:12px 40px;font-size:18px}
+}
 </style></head><body class="prestart">
 <div id="app"></div><div id="vignette" aria-hidden="true"></div>
 <div class="hud">
@@ -224,11 +299,11 @@ body.reduce-motion .card{transition:none}
 </div>
 <div id="wavebar"><button id="waveBtn"> 开始第 1 波</button><div id="hint">已送 2 座塔 · 点「开始第 1 波」直接开打</div></div>
 <div id="crystalLine" aria-live="polite"></div><div id="ringBar"><button id="ringL" aria-label="星环逆时针旋转">⟲ 转环</button><span id="ringPhase">星环 0°</span><button id="ringR" aria-label="星环顺时针旋转">转环 ⟳</button></div>
-<div id="ringDemo"><span class="arr">⟲</span> 转环调射界：塔跟着环转 <span class="arr">⟳</span> 点下方按钮试试（也可直接开波）</div>
+<div id="ringDemo"><span class="arr">⟲</span> 转环调射界：塔跟着环转 <span class="arr">⟳</span> 点下方按钮试试</div>
 <div id="resPreview" role="status"></div>
 <div id="panel"><div id="panelInfo" style="font-weight:700"></div><button id="detailBtn" aria-expanded="false">详细</button><button id="upBtn"> 升级</button><button id="boltBtn">雷击 25金</button><button id="stratBtn">最前</button><button id="sellBtn">卖塔</button><button id="panelClose" aria-label="关闭塔面板" title="关闭">✕</button></div>
 <div id="dock" role="group" aria-label="选择防御塔"></div>
-<div id="settings" role="dialog" aria-label="游戏设置"><button id="setClose" aria-label="关闭设置" title="关闭 (Esc)">✕</button><h3> 设置</h3>
+<div id="settings" role="dialog" aria-label="游戏设置"><button id="setClose" aria-label="关闭设置" title="关闭">✕</button><h3> 设置</h3>
 <label>镜头震动 <input type="checkbox" id="setShake" checked></label>
 <label>辉光 Bloom <input type="checkbox" id="setBloom" checked></label>
 <label>伤害数字 <input type="checkbox" id="setDmgNum" checked></label>
@@ -246,16 +321,16 @@ body.reduce-motion .card{transition:none}
 
 <div id="codex" role="dialog" aria-label="敌人图鉴"><div id="codexCard"></div></div>
 <div class="overlay" id="cover">
- <h1>星环防线</h1><div class="sub">3D 塔防守家 · 守住星核水晶</div>
+ <h1>星环防线</h1><div class="sub">转环塔防 · 3D 塔防守家 · 守住星核水晶</div>
  <div class="rules"><b>已送你 2 座塔</b>（速射+寒冰，就在星环上）<br>点「开始守卫」→「开始第 1 波」，<b>2 步开打</b><br>点 ⟲ ⟳ 转环调射界 · 相邻塔触发<b>星链共鸣</b> · 守住 12 波与 Boss</div>
  <div id="mapRow"><button class="diffbtn sel" data-m="island"> 星环岛</button><button class="diffbtn" data-m="canyon"> 双星峡谷</button></div>
  <div id="bestLine" style="margin-top:10px;opacity:.85;font-size:14px"></div><div id="seedLine" style="opacity:.75;font-size:13px"></div><div id="diffRow"><button class="diffbtn" data-d="easy"> 简单</button><button class="diffbtn sel" data-d="normal"> 普通</button><button class="diffbtn" data-d="hard"> 困难</button></div>
  <button class="bigbtn" id="startBtn" disabled style="opacity:.55">加载中…</button><div id="bootBar"><div id="bootFill"></div></div><div id="bootTxt">正在加载星环…</div>
- <!--MORE--><div class="moreGames">更多小游戏：<a href="https://guofanchen.xyz" target="_blank" rel="noopener">星尘合成</a><a href="https://guofanchen.cv" target="_blank" rel="noopener">星尘大冒险</a><a href="https://guofanchen.xyz/ember/" target="_blank" rel="noopener">余烬之塔</a></div><!--/MORE--><div style="margin-top:12px;opacity:.6;font-size:12px">v9 · 键盘：1/2/3选塔 方向键移槽 Enter建造 Q/E转环 空格开波</div>
+ <!--MORE--><div class="moreGames">更多小游戏：<a href="https://guofanchen.xyz" target="_blank" rel="noopener">星尘合成</a><a href="https://guofanchen.cv" target="_blank" rel="noopener">星尘大冒险</a><a href="https://guofanchen.xyz/ember/" target="_blank" rel="noopener">余烬之塔</a></div><!--/MORE--><div class="kbdHint" style="margin-top:12px;opacity:.6;font-size:12px">v10 · 键盘：1/2/3选塔 方向键移槽 Enter建造 Q/E转环 空格开波</div>
 </div>
 <div class="overlay hidden" id="end">
  <div id="endCard"><h1 id="endTitle">胜利</h1><div id="endBig"></div><div id="endStats"></div><div id="endLeaks"></div><div id="endSeed"></div><div id="endSub"></div>
- <button class="bigbtn hidden" id="endlessBtn"> 继续无尽模式</button><button class="bigbtn" id="shareBtn"> 生成分享图</button><button class="bigbtn" id="againBtn">再来一局</button><div id="shareBox" style="margin-top:14px"></div><!--MORE--><div class="moreGames">换个游戏玩玩：<a href="https://guofanchen.xyz" target="_blank" rel="noopener">星尘合成</a><a href="https://guofanchen.cv" target="_blank" rel="noopener">星尘大冒险</a><a href="https://guofanchen.xyz/ember/" target="_blank" rel="noopener">余烬之塔</a></div><!--/MORE--></div>
+ <button class="bigbtn hidden" id="endlessBtn"> 继续无尽模式</button><button class="bigbtn" id="shareBtn"> 生成分享图</button><button class="bigbtn" id="copyBtn"> 复制战绩文本</button><button class="bigbtn" id="againBtn">再来一局</button><div id="shareBox" style="margin-top:14px"></div><!--MORE--><div class="moreGames">换个游戏玩玩：<a href="https://guofanchen.xyz" target="_blank" rel="noopener">星尘合成</a><a href="https://guofanchen.cv" target="_blank" rel="noopener">星尘大冒险</a><a href="https://guofanchen.xyz/ember/" target="_blank" rel="noopener">余烬之塔</a></div><!--/MORE--></div>
 </div>
 <script type="text/plain" id="threeSrc">0,
 /**
@@ -531,7 +606,7 @@ function srnd(){_rngState|=0;_rngState=_rngState+0x6D2B79F5|0;var t=Math.imul(_r
 srand(SEED);
 var crystalTimer=null;
 function crystalSay(txt,ms){var el=$("crystalLine");if(!el)return;el.textContent=" 星核：「"+txt+"」";
- clearTimeout(crystalTimer);crystalTimer=setTimeout(function(){el.textContent="";},ms||3400);}
+ clearTimeout(crystalTimer);crystalTimer=setTimeout(function(){el.textContent="";if(window.__layoutPortrait)__layoutPortrait();},ms||3400);if(window.__layoutPortrait)__layoutPortrait();}
 var CRYSTAL_LINES={start:"星环转起来——把塔对准敌人来的方向！",wave:["它们又来了。转环，别让射界空着。","星尘在震……守住我。","这一波，环的相位决定生死。"],
  leak:["好痛……别让它们再碰到我！","我的光在暗下去……"],boss:"它冲着塔去了！它想先拆掉星环！",low:"我快碎了……把所有塔转到我身边！",win:"星环还在转。我们赢了。"};
 
@@ -939,10 +1014,10 @@ var dock=$("dock"),cardEls={};
 Object.keys(TOWERS).forEach(function(k){var d=TOWERS[k],el=document.createElement("div");
  el.className="card";el.setAttribute("role","button");el.setAttribute("tabindex","0");
  el.setAttribute("aria-label","选择"+d.name+"，造价"+d.cost+"金");el.setAttribute("aria-pressed","false");
- el.innerHTML='<div class="ico" id="ico-'+k+'">'+d.ico+'</div><div class="nm">'+d.name+'</div><div class="core">伤害 '+fmtNum(d.dmg)+' · 射速 '+fmtNum(d.rate)+'/秒</div><div class="cost">金 '+d.cost+'</div><button class="detailBtn" type="button" aria-expanded="false">详细</button><div class="cardDetail"><div class="ds">'+d.desc+
+ el.innerHTML='<div class="ico" id="ico-'+k+'">'+d.ico+'</div><div class="nm">'+d.name+'</div><div class="core">'+(innerWidth<=560?('伤害'+fmtNum(d.dmg)+'·射速'+fmtNum(d.rate)+'/秒'):('伤害 '+fmtNum(d.dmg)+' · 射速 '+fmtNum(d.rate)+'/秒'))+'</div><div class="cost">金 '+d.cost+'</div><button class="detailBtn" type="button" aria-expanded="false">详细</button><div class="cardDetail"><div class="ds">'+d.desc+
  '<br>射程 '+(d.range/TILE).toFixed(1)+' 格</div><div class="dps">DPS '+Math.round(d.dmg*d.rate)+' · 每100金 '+(d.dmg*d.rate/d.cost*100).toFixed(0)+' DPS</div></div>';
  var db=el.querySelector(".detailBtn");
- db.onclick=function(ev){ev.stopPropagation();var open=el.classList.toggle("open");db.textContent=open?"收起":"详细";db.setAttribute("aria-expanded",open?"true":"false");};
+ db.onclick=function(ev){ev.stopPropagation();var open=el.classList.toggle("open");db.textContent=open?"收起":"详细";db.setAttribute("aria-expanded",open?"true":"false");if(window.__layoutPortrait)__layoutPortrait();};
  el.onclick=function(){if(G.gold<TOWERS[k].cost){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");
     toast("还差 "+(TOWERS[k].cost-G.gold)+" 金","#ff8fb0");beep(220,.1,"square",.05);return;}
    selType=k;selTower=null;syncUI();beep(700,.06,"sine",.04);};
@@ -1003,6 +1078,7 @@ var SVG_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 
 var SVG_SOUND='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4H4z" fill="#fff"/><path d="M15 9q3 3 0 6 M17.5 6.5q5 5.5 0 11" fill="none" stroke="#7ad7ff" stroke-width="2"/></svg>';
 var SVG_MUTE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4H4z" fill="#8d94a8"/><path d="M15 9l6 6M21 9l-6 6" stroke="#ff8fb0" stroke-width="2.2"/></svg>';
 var panelDetailOpen=false,_panelTowerId=null;
+function layoutPortrait(){window.__layoutPortrait=layoutPortrait;var cr=$("crystalLine"),bb=$("bossbar"),rb=$("ringBar"),dm=$("ringDemo"),rp=$("resPreview");if(innerWidth>560){[cr,bb].forEach(function(e){e.style.removeProperty("top")});[rb,dm,rp].forEach(function(e){e.style.removeProperty("bottom")});return;}var wb=$("wavebar").getBoundingClientRect();cr.style.setProperty("top",(wb.bottom+6)+"px","important");bb.style.setProperty("top",((cr.textContent?cr.getBoundingClientRect().bottom:wb.bottom)+6)+"px","important");var pn=$("panel"),open=document.body.classList.contains("panel-open")&&pn.style.display!=="none";var base=open?pn.getBoundingClientRect().height+8:$("dock").getBoundingClientRect().height+14;rb.style.setProperty("bottom",base+"px","important");dm.style.setProperty("bottom",(base+48)+"px","important");rp.style.setProperty("bottom",(base+48)+"px","important");}
 function syncUI(){
  if(syncUI._g!==G.gold){syncUI._g=G.gold;$("gold").textContent=G.gold;}
  if(syncUI._l!==G.lives){syncUI._l=G.lives;$("lives").textContent=G.lives;}
@@ -1033,7 +1109,7 @@ function syncUI(){
  else if(G.towers.length===0)hintEl.textContent="① 选塔 ② 点星环空槽建造 ③ 开始第 1 波";
  else if(G.wave===0&&!G.ringTurned)hintEl.textContent="已送 2 座塔 · 点「开始第 1 波」直接开打，或先 ⟲ ⟳ 转环调射界（可跳过）";
  else if(nextComp)hintEl.textContent="下一波："+compText(nextComp)+" · "+threatTags(nextComp)+" · "+waveAdvice(G.wave+1);
- document.title=G.waveActive?(" 第"+G.wave+"波 · 星环防线3D"):"星环防线3D · 塔防守家";
+ document.title=G.waveActive?(" 第"+G.wave+"波 · 星环防线3D"):"星环防线3D · 塔防守家";layoutPortrait();
  $("speedBtn").textContent=G.speed+"×";$("speedBtn").style.fontSize="14px";$("speedBtn").style.fontWeight="800";
  if(selTower){var d=TOWERS[selTower.type];
   if(_panelTowerId!==selTower.id){_panelTowerId=selTower.id;panelDetailOpen=false;}
@@ -1055,7 +1131,7 @@ function syncUI(){
   rangeRing.position.x=rangeFill.position.x=selTower.mesh.position.x;rangeRing.position.z=rangeFill.position.z=selTower.mesh.position.z;
   rangeRing.scale.setScalar(selTower.range);rangeFill.scale.setScalar(selTower.range);
  }else{_panelTowerId=null;$("panel").style.display="none";document.body.classList.remove("panel-open");if(!ghost||!ghost.visible){rangeRing.visible=false;rangeFill.visible=false;}}
-}
+layoutPortrait();}
 
 // ---------- 建造/升级/卖 ----------
 function slotOccupied(slot){return G.towers.some(function(t){return t.slot===slot;});}
@@ -1463,6 +1539,7 @@ function makeShareImage(){
  var _ln={grunt:"刺球",runner:"疾行",tank:"坦克",medic:"治疗",boss:"Boss"},_lk=Object.keys(_ln).filter(function(k){return (G.leaksByType||{})[k]>0;});
  x.fillText(_lk.length?("漏怪："+_lk.map(function(k){return _ln[k]+"×"+G.leaksByType[k];}).join(" · ")):"零漏怪",450,862);
  x.font="600 32px 'PingFang SC','Microsoft YaHei',sans-serif";x.fillStyle="#9fb4e8";
+ x.fillText("难度 "+({easy:"简单",normal:"普通",hard:"困难"}[G.diff]||"普通")+(G.endless?" · 无尽模式":"")+" · "+seedDateStr(),450,910);
  x.fillText("种子 "+SEED+" · "+MAPS[CURMAP].name+" · 同种子同波次",450,950);
  x.fillText("防线码 "+defenseCode(),450,1010);
  x.fillText("momo.cmd.page/?d="+seedDateStr(),450,1046);
@@ -1480,6 +1557,23 @@ $("shareBtn").onclick=function(){var cv=makeShareImage(),box=$("shareBox");
  if(cv.toBlob&&navigator.clipboard&&window.ClipboardItem){cv.toBlob(function(bl){
   if(bl)navigator.clipboard.write([new ClipboardItem({"image/png":bl})]).then(function(){
    toast("分享图已复制到剪贴板","#8be9c9");}).catch(function(){});});}};
+function copyResultText(text, btn) {
+  var old = btn.textContent;
+  function done(ok) { btn.textContent = ok ? "已复制战绩 ✓" : "复制失败，请重试"; setTimeout(function () { btn.textContent = old; }, 1800); }
+  function fallback() {
+    var ta = document.createElement("textarea"); ta.value = text;
+    ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select();
+    try { done(document.execCommand("copy")); } catch (e) { done(false); }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+  else fallback();
+}
+$("copyBtn").onclick=function(){
+ var win=G.over&&G.wave>=12&&G.lives>0;
+ var diff={easy:"简单",normal:"普通",hard:"困难"}[G.diff]||"普通";
+ copyResultText("【星环防线3D · 转环塔防】"+(win?("守住了 12 波 · 评级 "+(G.grade||"")):("撑到第 "+G.wave+" 波"))+" · 击杀 "+G.kills+" · 难度 "+diff+(G.endless?" · 无尽模式":"")+" · "+seedDateStr()+" · 你能守更久吗？ https://momo.cmd.page/?d="+seedDateStr(),this);
+};
 $("againBtn").onclick=reset;
 $("endlessBtn").onclick=function(){G.over=false;G.endless=true;$("end").classList.add("hidden");
  toast("无尽模式：敌人越来越强！","#ffd166");refreshNext();syncUI();};
@@ -1613,7 +1707,7 @@ function placeCam(){var sp=Math.sin(camCur.pol);
  if(G.shakeAmp>0&&G.shakeT>0){var sa=G.shakeAmp;
   camera.position.x+=(Math.random()-.5)*2*sa;camera.position.y+=(Math.random()-.5)*1.4*sa;camera.position.z+=(Math.random()-.5)*2*sa;}
  camera.lookAt(cam.tx,0,cam.tz);}
-function fitDist(){var a=innerWidth/innerHeight;cam.dist=a<1?Math.min(47,Math.max(34,20.5/a)):(a<1.6?25.5:23.5);if(!G.playing)cam.dist*=1.1;}
+function fitDist(){var a=innerWidth/innerHeight;cam.dist=a<1?Math.min(56,Math.max(36,22.3/a)):(a<1.6?25.5:23.5);if(a<1)cam.pol=.74;if(!G.playing)cam.dist*=1.08;scene.fog.near=a<1?cam.dist*.62:26;scene.fog.far=a<1?cam.dist*2.1:60;}
 fitDist();applyCam();
 var ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
 function pickTile(x,y){
@@ -1646,7 +1740,7 @@ el.addEventListener("pointermove",function(ev){
    if(downInfo&&downInfo.moved){cam.az-=dx*.006;cam.pol=Math.max(.45,Math.min(1.25,cam.pol-dy*.005));}}
   else if(keys.length===2){var ps=Object.values(pointers);
    var nd=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y);
-   if(pinchD)cam.dist=Math.max(14,Math.min(42,cam.dist*pinchD/nd));pinchD=nd;}}
+   if(pinchD)cam.dist=Math.max(14,Math.min(58,cam.dist*pinchD/nd));pinchD=nd;}}
  else if(ev.pointerType==="mouse"&&G.playing){var sl2=pickSlot(ev.clientX,ev.clientY);
   if(sl2>=0){var pp2=slotPos(sl2);hoverRing.visible=true;
    hoverRing.position.x=pp2.x;hoverRing.position.z=pp2.z;
@@ -1664,11 +1758,11 @@ el.addEventListener("pointerup",function(ev){
  if(downInfo&&ev.pointerId===downInfo.id)downInfo=null;});
 el.addEventListener("pointercancel",function(ev){delete pointers[ev.pointerId];if(downInfo&&ev.pointerId===downInfo.id)downInfo=null;buildDragSlot=-1;hideGhost();});
 el.addEventListener("wheel",function(ev){ev.preventDefault();
- cam.dist=Math.max(14,Math.min(42,cam.dist*(ev.deltaY>0?1.09:.92)));},{passive:false});
+ cam.dist=Math.max(14,Math.min(58,cam.dist*(ev.deltaY>0?1.09:.92)));},{passive:false});
 document.addEventListener("visibilitychange",function(){
  if(document.hidden&&G.playing&&G.waveActive&&!G.over){G.paused=true;syncUI();}});
 addEventListener("resize",function(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);if(window.__bloomResize)__bloomResize();fitDist();applyCam();});
+ renderer.setSize(innerWidth,innerHeight);if(window.__bloomResize)__bloomResize();fitDist();applyCam();layoutPortrait();});
 
 // ---------- 最小Bloom：半分辨率RT→亮度阈值→两次高斯→加法合成 ----------
 var bloom=(function(){

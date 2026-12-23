@@ -7,6 +7,7 @@
 <meta property="og:title" content="星环防线3D · 塔建在星环上，转环决定射界">
 <meta property="og:description" content="把塔连成星链共鸣、旋转星环布防的3D塔防。12波+命名Boss，每日种子，链接即玩。">
 <meta property="og:type" content="website"><meta property="og:url" content="https://momo.cmd.page/"><meta property="og:image" content="https://momo.cmd.page/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://momo.cmd.page/og.png">
+<link rel="canonical" href="https://momo.cmd.page/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 5 L85 38 L50 95 L15 38 Z' fill='%238fe9ff'/></svg>">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -184,10 +185,32 @@ body.reduce-motion .card{transition:none}
 #hint,#crystalLine{border-color:var(--ui-border)}
 .diffbtn{border-color:var(--ui-border)}
 .diffbtn.sel{border-color:var(--ui-gold);color:var(--ui-gold)}
+
+/* v9: 转环示范脉冲 + 结算大字卡 */
+#ringDemo{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 248px);z-index:6;display:none;background:rgba(35,20,0,.92);border:2px solid #ffd166;color:#ffe9a8;border-radius:999px;padding:9px 20px;font-size:16px;font-weight:900;white-space:nowrap;pointer-events:none;box-shadow:0 6px 28px rgba(255,176,46,.55);animation:ringDemoBounce 1s ease-in-out infinite}
+#ringDemo .arr{display:inline-block;font-size:20px;color:#ffd166;animation:ringDemoSpin 1.6s linear infinite}
+@keyframes ringDemoBounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-7px)}}
+@keyframes ringDemoSpin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+#ringBar.demo button{animation:ringBtnPulse .9s ease-in-out infinite;border-color:#ffd166!important;color:#ffe9a8!important}
+@keyframes ringBtnPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,209,102,.0)}50%{box-shadow:0 0 0 7px rgba(255,209,102,.35)}}
+#waveBtn.ready{animation:ringBtnPulse .9s ease-in-out infinite}
+@media(max-width:560px){#ringDemo{bottom:calc(env(safe-area-inset-bottom) + 198px);font-size:13.5px;padding:7px 13px;max-width:94vw;white-space:normal;text-align:center}}
+#end{background:radial-gradient(ellipse at 50% 32%,rgba(16,24,64,.88),rgba(3,5,18,.96) 78%);overflow-y:auto}
+#endCard{background:rgba(7,11,32,.94);border:2px solid rgba(255,209,102,.65);border-radius:24px;padding:26px 34px 22px;max-width:min(640px,94vw);box-shadow:0 24px 70px rgba(0,0,0,.65)}
+#endCard h1{font-size:clamp(34px,7vw,54px)}
+#endBig{font-size:clamp(46px,10vw,76px);font-weight:900;line-height:1.15;color:#fff;margin-top:8px;text-shadow:0 4px 24px rgba(95,141,255,.8)}
+#endBig b{color:#ffd166;font-size:1.25em}
+#endStats{font-size:clamp(21px,4.6vw,30px);font-weight:800;color:#aef1ff;margin-top:6px}
+#endLeaks{margin-top:16px;font-size:17px;font-weight:700;color:#ffb3c2;line-height:1.5}
+#endLeaks .leakChip{display:inline-block;background:rgba(255,92,122,.16);border:1.5px solid rgba(255,143,176,.75);color:#ffd7e0;border-radius:999px;padding:5px 16px;margin:3px 4px;font-size:18px;font-weight:900}
+#endLeaks .leakNone{color:#8be9c9}
+#endSeed{margin-top:14px;font-size:clamp(18px,4vw,24px);font-weight:900;color:#ffd166;letter-spacing:1px}
+#endSub{margin-top:12px;font-size:14.5px;line-height:1.75;opacity:.88}
+@media(max-width:560px){#endCard{padding:18px 16px 14px}#endLeaks .leakChip{font-size:15px;padding:4px 12px}}
 </style></head><body class="prestart">
 <div id="app"></div><div id="vignette" aria-hidden="true"></div>
 <div class="hud">
- <div class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ffd166" stroke="#b8860b" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="900" fill="#7a5200">G</text></svg> <span id="gold">240</span></div>
+ <div class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ffd166" stroke="#b8860b" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="900" fill="#7a5200">G</text></svg> <span id="gold">150</span></div>
  <div class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L20 9 L12 22 L4 9 Z" fill="#8fe9ff" stroke="#1f9fd8" stroke-width="1.6"/><path d="M4 9 H20 M12 2 L8.5 9 L12 22 L15.5 9" fill="none" stroke="#1f9fd8"/></svg> <span id="lives">20</span></div>
  <div class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14 Q6 8 10 14 T18 14 T26 14" fill="none" stroke="#7ad7ff" stroke-width="2.6"/><path d="M2 19 Q6 13 10 19 T18 19" fill="none" stroke="#4d9fff" stroke-width="2.2"/></svg> <span id="waveLabel"><small>第</small> <span id="wave">0</span><small>/12 波</small></span></div>
  <div class="spacer"></div>
@@ -199,8 +222,9 @@ body.reduce-motion .card{transition:none}
  <button class="iconbtn" id="codexBtn" aria-label="敌人图鉴与克制关系" title="敌人图鉴与克制关系" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z" fill="none" stroke="#fff" stroke-width="2"/><path d="M5 17a3 3 0 013-3h11" fill="none" stroke="#7ad7ff" stroke-width="2"/></svg></button>
  <button class="iconbtn" id="setBtn" aria-label="设置" title="设置" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="#fff"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="#fff" stroke-width="2.2"/></svg></button>
 </div>
-<div id="wavebar"><button id="waveBtn"> 开始第 1 波</button><div id="hint">① 选塔 ② 点星环空槽建造 ③ 开始第 1 波</div></div>
+<div id="wavebar"><button id="waveBtn"> 开始第 1 波</button><div id="hint">已送 2 座塔 · 点「开始第 1 波」直接开打</div></div>
 <div id="crystalLine" aria-live="polite"></div><div id="ringBar"><button id="ringL" aria-label="星环逆时针旋转">⟲ 转环</button><span id="ringPhase">星环 0°</span><button id="ringR" aria-label="星环顺时针旋转">转环 ⟳</button></div>
+<div id="ringDemo"><span class="arr">⟲</span> 转环调射界：塔跟着环转 <span class="arr">⟳</span> 点下方按钮试试（也可直接开波）</div>
 <div id="resPreview" role="status"></div>
 <div id="panel"><div id="panelInfo" style="font-weight:700"></div><button id="detailBtn" aria-expanded="false">详细</button><button id="upBtn"> 升级</button><button id="boltBtn">雷击 25金</button><button id="stratBtn">最前</button><button id="sellBtn">卖塔</button><button id="panelClose" aria-label="关闭塔面板" title="关闭">✕</button></div>
 <div id="dock" role="group" aria-label="选择防御塔"></div>
@@ -216,7 +240,6 @@ body.reduce-motion .card{transition:none}
 <label>色盲模式 <input type="checkbox" id="setColorblind"></label>
 <label>减少动效 <input type="checkbox" id="setReduceMotion"></label>
 <label>字号 <select id="setFontScale"><option value="0.9">小</option><option value="1" selected>标准</option><option value="1.15">大</option><option value="1.3">特大</option></select></label>
-<label>语言 Language <select id="setLang"><option value="zh">中文</option><option value="en">English</option></select></label>
 </div>
 <div id="coach" role="dialog" aria-label="新手教学"><div id="coachTxt"></div><button id="coachNext">下一步</button><button id="coachSkip" class="ghost">跳过教学</button></div>
 <div id="errOverlay" style="position:absolute;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(5,8,25,.85);text-align:center;padding:24px"><div> 游戏出了点问题<br><button class="bigbtn" onclick="location.reload()">刷新重试</button></div></div><div id="pauseVeil"> 已暂停</div><div id="toast" role="status" aria-live="polite"></div><div id="redflash"></div><div id="bossbar" class="hidden"><div id="bossname"> BOSS</div><div id="bosstrack"><div id="bossfill"></div></div></div>
@@ -224,15 +247,15 @@ body.reduce-motion .card{transition:none}
 <div id="codex" role="dialog" aria-label="敌人图鉴"><div id="codexCard"></div></div>
 <div class="overlay" id="cover">
  <h1>星环防线</h1><div class="sub">3D 塔防守家 · 守住星核水晶</div>
- <div class="rules"><b>选塔 → 点星环空槽建造</b>，先建 3 座<br>点 ⟲ ⟳ 转环，把射界对准来敌<br>相邻塔触发<b>星链共鸣</b> · 守住 12 波与 Boss</div>
+ <div class="rules"><b>已送你 2 座塔</b>（速射+寒冰，就在星环上）<br>点「开始守卫」→「开始第 1 波」，<b>2 步开打</b><br>点 ⟲ ⟳ 转环调射界 · 相邻塔触发<b>星链共鸣</b> · 守住 12 波与 Boss</div>
  <div id="mapRow"><button class="diffbtn sel" data-m="island"> 星环岛</button><button class="diffbtn" data-m="canyon"> 双星峡谷</button></div>
  <div id="bestLine" style="margin-top:10px;opacity:.85;font-size:14px"></div><div id="seedLine" style="opacity:.75;font-size:13px"></div><div id="diffRow"><button class="diffbtn" data-d="easy"> 简单</button><button class="diffbtn sel" data-d="normal"> 普通</button><button class="diffbtn" data-d="hard"> 困难</button></div>
  <button class="bigbtn" id="startBtn" disabled style="opacity:.55">加载中…</button><div id="bootBar"><div id="bootFill"></div></div><div id="bootTxt">正在加载星环…</div>
- <!--MORE--><div class="moreGames">更多小游戏：<a href="https://guofanchen.xyz" target="_blank" rel="noopener">星尘合成</a><a href="https://guofanchen.cv" target="_blank" rel="noopener">星尘大冒险</a><a href="https://guofanchen.xyz/ember/" target="_blank" rel="noopener">余烬之塔</a></div><!--/MORE--><div style="margin-top:12px;opacity:.6;font-size:12px">v8 · 键盘：1/2/3选塔 方向键移槽 Enter建造 Q/E转环 空格开波 · <button id="langBtn2" style="background:none;border:1px solid rgba(150,180,255,.5);color:#cfe0ff;border-radius:999px;padding:3px 12px;cursor:pointer">EN</button></div>
+ <!--MORE--><div class="moreGames">更多小游戏：<a href="https://guofanchen.xyz" target="_blank" rel="noopener">星尘合成</a><a href="https://guofanchen.cv" target="_blank" rel="noopener">星尘大冒险</a><a href="https://guofanchen.xyz/ember/" target="_blank" rel="noopener">余烬之塔</a></div><!--/MORE--><div style="margin-top:12px;opacity:.6;font-size:12px">v9 · 键盘：1/2/3选塔 方向键移槽 Enter建造 Q/E转环 空格开波</div>
 </div>
 <div class="overlay hidden" id="end">
- <h1 id="endTitle">胜利</h1><div class="sub" id="endSub"></div>
- <button class="bigbtn hidden" id="endlessBtn"> 继续无尽模式</button><button class="bigbtn" id="shareBtn"> 生成分享图</button><button class="bigbtn" id="againBtn">再来一局</button><div id="shareBox" style="margin-top:14px"></div><!--MORE--><div class="moreGames">换个游戏玩玩：<a href="https://guofanchen.xyz" target="_blank" rel="noopener">星尘合成</a><a href="https://guofanchen.cv" target="_blank" rel="noopener">星尘大冒险</a><a href="https://guofanchen.xyz/ember/" target="_blank" rel="noopener">余烬之塔</a></div><!--/MORE-->
+ <div id="endCard"><h1 id="endTitle">胜利</h1><div id="endBig"></div><div id="endStats"></div><div id="endLeaks"></div><div id="endSeed"></div><div id="endSub"></div>
+ <button class="bigbtn hidden" id="endlessBtn"> 继续无尽模式</button><button class="bigbtn" id="shareBtn"> 生成分享图</button><button class="bigbtn" id="againBtn">再来一局</button><div id="shareBox" style="margin-top:14px"></div><!--MORE--><div class="moreGames">换个游戏玩玩：<a href="https://guofanchen.xyz" target="_blank" rel="noopener">星尘合成</a><a href="https://guofanchen.cv" target="_blank" rel="noopener">星尘大冒险</a><a href="https://guofanchen.xyz/ember/" target="_blank" rel="noopener">余烬之塔</a></div><!--/MORE--></div>
 </div>
 <script type="text/plain" id="threeSrc">0,
 /**
@@ -250,6 +273,7 @@ var $=function(id){return document.getElementById(id)};
 // 设置（持久化）
 var SETTINGS={shake:true,bloom:true,dmgNum:true,bgm:true,sfx:true,volMaster:.9,volMusic:.55,volSfx:.9,colorblind:false,reduceMotion:false,fontScale:1,lang:"zh"};
 try{var _sv=JSON.parse(localStorage.getItem("xinghuan-settings")||"null");if(_sv)for(var _k in SETTINGS)if(_sv[_k]!=null&&typeof _sv[_k]===typeof SETTINGS[_k])SETTINGS[_k]=_sv[_k];}catch(e){}
+SETTINGS.lang="zh"; // v9: English 选项已移除（半译不如不设），旧存档强制中文
 function saveSettings(){try{localStorage.setItem("xinghuan-settings",JSON.stringify(SETTINGS));}catch(e){}}
 // ---------- 基础 ----------
 var scene=new THREE.Scene();
@@ -563,7 +587,7 @@ function flashRanges(){G.towers.forEach(function(tw){var pp=slotPos(tw.slot);
   requestAnimationFrame(fade);})();});}
 function rotateRing(dir,steps){RING.target+=(dir*(steps||1))*Math.PI/6; // 每步30°=一个槽位
  beep(dir>0?520:440,.09,"triangle",.045,"ring");crystalSay(dir>0?"环向右转，射界跟上！":"环向左转，堵住那边！",1600);layoutRing();flashRanges();
- G.ringTurned=true;if(coachStep===2)coachShow(-1);syncUI();}
+ G.ringTurned=true;if(coachStep===1)coachShow(2);syncUI();}
 var ringShards=[];
 function shatterRing(){ // Boss可拍瞬间：环碎裂
  RING.shatter=1.6;ringMesh.visible=false;ringMesh2.visible=false;ringMesh3.visible=false;
@@ -597,7 +621,7 @@ function waveComp(w){ // 返回 [type,...]（每日种子决定洗牌与变体�
  if(w>=4)for(i=0;i<Math.ceil(w/2);i++)list.push("tank");
  if(w>=6)for(i=0;i<Math.floor(w/3);i++)list.push("medic");
  if(w===8)list.push("tank","tank");
- if(w===7){for(i=0;i<4;i++)list.push("grunt");for(i=0;i<2;i++)list.push("runner");}
+ if(w===7){for(i=0;i<2;i++)list.push("grunt");list.push("runner");} // v9: 第7波额外怪 4刺+2疾→2刺+1疾，去掉突然崩
  if(w===8){for(i=0;i<4;i++)list.push("grunt");for(i=0;i<3;i++)list.push("runner");}
  if(w===9){for(i=0;i<10;i++)list.push("grunt");for(i=0;i<4;i++)list.push("runner");list.push("tank","tank");}
  if(w===10){for(i=0;i<12;i++)list.push("grunt");for(i=0;i<5;i++)list.push("runner");list.push("tank","tank");}
@@ -611,7 +635,7 @@ function waveComp(w){ // 返回 [type,...]（每日种子决定洗牌与变体�
  for(i=list.length-1;i>0;i--){var j=Math.floor(srnd()*(i+1)),t=list[i];list[i]=list[j];list[j]=t;}
  if(boss)list.push("boss");
  return list;}
-var G={gold:240,lives:20,wave:0,playing:false,paused:false,speed:1,over:false,
+var G={gold:150,lives:20,wave:0,playing:false,paused:false,speed:1,over:false,
  towers:[],enemies:[],projs:[],parts:[],fx:[],spawnQueue:[],spawnT:0,waveActive:false,kills:0,earned:0,chain:0,maxChain:0,boltCd:0,startMs:0,slowmo:0};
 var selType="blaster",selTower=null,nextComp=null;
 var ENEMY_ICO={grunt:"●刺球",runner:"●疾行",tank:"●坦克",medic:"●治疗",boss:"Boss"};
@@ -921,7 +945,7 @@ Object.keys(TOWERS).forEach(function(k){var d=TOWERS[k],el=document.createElemen
  db.onclick=function(ev){ev.stopPropagation();var open=el.classList.toggle("open");db.textContent=open?"收起":"详细";db.setAttribute("aria-expanded",open?"true":"false");};
  el.onclick=function(){if(G.gold<TOWERS[k].cost){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");
     toast("还差 "+(TOWERS[k].cost-G.gold)+" 金","#ff8fb0");beep(220,.1,"square",.05);return;}
-   selType=k;selTower=null;if(coachStep===0)coachShow(1);syncUI();beep(700,.06,"sine",.04);};
+   selType=k;selTower=null;syncUI();beep(700,.06,"sine",.04);};
  dock.appendChild(el);cardEls[k]=el;});
 // 塔缩略图：复用 makeTowerMesh + 128x128 WebGLRenderTarget 渲染
 (function renderTowerIcons(){try{
@@ -962,7 +986,10 @@ function floater(worldPos,txt,color){
 function toast(txt,color){var t=$("toast");t.textContent=txt;t.style.color=color||"#fff";t.style.opacity=1;
  clearTimeout(t._h);t._h=setTimeout(function(){t.style.opacity=0},1500);}
 
-var TUNING={hpA:.68,hpB:1.15,bossHp:2600,waveBonusBase:10,waveBonusPer:1.5,perfect:5,interest:.03,interestCap:12,earlyBase:14,earlyPer:10,upMul1:1.3,upMul2:2.6,rewardMul:.85};
+var TUNING={hpA:.58,hpB:.95,bossHp:2600,waveBonusBase:8,waveBonusPer:1.2,perfect:4,interest:.02,interestCap:8,earlyBase:10,earlyPer:6,upMul1:1.3,upMul2:2.6,rewardMul:.85};
+// v9 经济收紧（第4-8波）：击杀金波次系数，压平第6波金币雨断崖；旧→新单波总收入(全杀+完美) 148/180/421/292/346 → 121/147/185/220/260
+var WAVE_REWARD_MUL=[0,1,1,1,.88,.82,.72,.76,.76,.80,.84,.88,1];
+function waveRewardMul(w){return WAVE_REWARD_MUL[Math.min(12,Math.max(1,w))]||1;}
 function upCostOf(type,level){return Math.round(TOWERS[type].cost*(level>=2?TUNING.upMul2:TUNING.upMul1));}
 function earlyBonusNext(){return TUNING.earlyBase+G.chain*TUNING.earlyPer;} // 连开递增
 function waveAdvice(w){
@@ -993,14 +1020,18 @@ function syncUI(){
   var nb=earlyBonusNext();
   wb.textContent=wb.disabled?(" 第 "+G.wave+" 波 · 剩 "+remain+" 敌"):(" 连开第 "+(G.wave+1)+" 波 +金"+nb+(G.chain?"（已连开×"+G.chain+"）":""));}
  else if(G.wave>=12&&!G.endless){wb.disabled=true;wb.textContent="全部波次完成";}
- else if(G.wave===0&&G.towers.length>=3&&!G.ringTurned){wb.disabled=true;wb.textContent="请先转环一次 ⟲ ⟳";}else{wb.disabled=false;wb.textContent=" 开始第 "+(G.wave+1)+" 波"+((G.wave+1)%12===0?" Boss":"");}
+ else{wb.disabled=false;wb.textContent=" 开始第 "+(G.wave+1)+" 波"+((G.wave+1)%12===0?" Boss":"")+((G.wave===0&&!G.ringTurned)?"（可先转环 ⟲⟳）":"");}
+ wb.classList.toggle("ready",G.playing&&!G.over&&!G.waveActive&&G.wave===0);
+ var _demo=$("ringDemo");if(_demo)_demo.style.display=(G.playing&&!G.over&&G.wave===0&&!G.waveActive&&!G.ringTurned)?"block":"none";
+ $("ringBar").classList.toggle("demo",G.playing&&!G.over&&G.wave===0&&!G.waveActive&&!G.ringTurned);
  $("pauseBtn").innerHTML=(G.paused?SVG_PLAY:SVG_PAUSE)||"";$("pauseBtn").setAttribute("aria-label",G.paused?"继续":"暂停");$("pauseBtn").setAttribute("aria-pressed",G.paused?"true":"false");
  $("pauseVeil").style.display=G.paused?"flex":"none";
  var hintEl=$("hint");
  hintEl.style.display=((G.waveActive&&G.wave%12===0&&G.wave>0)||G.wave>=4)?"none":""; // Boss波/3波后隐藏教学hint
  if(G.over)hintEl.textContent="";
  else if(G.waveActive)hintEl.textContent="战斗中 · 剩余 "+(G.enemies.length+G.spawnQueue.length)+" / "+(G.waveTotal||0)+" · 点塔升级";
- else if(G.towers.length===0)hintEl.textContent="① 选塔 ② 点星环空槽建造 ③ 开始第 1 波（建议先建 3 座）";else if(G.wave===0&&G.towers.length>=3&&!G.ringTurned)hintEl.textContent="请先转环一次：点 ⟲ ⟳ 把射界对准来敌，再开始第 1 波";
+ else if(G.towers.length===0)hintEl.textContent="① 选塔 ② 点星环空槽建造 ③ 开始第 1 波";
+ else if(G.wave===0&&!G.ringTurned)hintEl.textContent="已送 2 座塔 · 点「开始第 1 波」直接开打，或先 ⟲ ⟳ 转环调射界（可跳过）";
  else if(nextComp)hintEl.textContent="下一波："+compText(nextComp)+" · "+threatTags(nextComp)+" · "+waveAdvice(G.wave+1);
  document.title=G.waveActive?(" 第"+G.wave+"波 · 星环防线3D"):"星环防线3D · 塔防守家";
  $("speedBtn").textContent=G.speed+"×";$("speedBtn").style.fontSize="14px";$("speedBtn").style.fontWeight="800";
@@ -1028,17 +1059,20 @@ function syncUI(){
 
 // ---------- 建造/升级/卖 ----------
 function slotOccupied(slot){return G.towers.some(function(t){return t.slot===slot;});}
-function buildOnSlot(slot,type){
+function buildOnSlot(slot,type,free){
  var def=TOWERS[type];
- if(slot<0||slot>=RING.slots||slotOccupied(slot)||G.gold<def.cost||G.over)return false;
- G.gold-=def.cost;
+ if(slot<0||slot>=RING.slots||slotOccupied(slot)||(!free&&G.gold<def.cost)||G.over)return false;
+ if(!free)G.gold-=def.cost;
  var pp=slotPos(slot),mesh=makeTowerMesh(type);mesh.position.set(pp.x,.28,pp.z);scene.add(mesh);
  var tw={type:type,slot:slot,c:0,r:0,level:1,mesh:mesh,head:mesh.userData.head,cool:0,id:(buildTower._id=(buildTower._id||0)+1),
   dmg:def.dmg,range:def.range,rate:def.rate,splash:def.splash||0,slowT:def.slowT||0,
-  invested:def.cost,recoil:0,kills:0,dealt:0,strategy:"front",stunUntil:0};
+  invested:free?0:def.cost,recoil:0,kills:0,dealt:0,strategy:"front",stunUntil:0};
  G.towers.push(tw);recomputeResonance();layoutRing();
  burst(new THREE.Vector3(pp.x,.9,pp.z),def.color,18,2.6,.2,1.15);shockwave(new THREE.Vector3(pp.x,.2,pp.z),def.color,1.6);if(tw.res&&tw.res.names.length)burst(new THREE.Vector3(pp.x,1.3,pp.z),0xffd166,16,1.8,.45,1);
  beep(520,.09,"triangle",.06);hideGhost();syncUI();return true;}
+function placeStarterTowers(){ // v9 开局送塔：槽8速射+槽9寒冰相邻（霜矢共鸣），覆盖入口段最广
+ if(G.towers.length)return;
+ buildOnSlot(8,"blaster",true);buildOnSlot(9,"frost",true);syncUI();}
 function buildTower(c,r,type){ // 兼容旧钩子：格子→最近空槽
  var best=-1,bd=1e9;for(var i=0;i<RING.slots;i++){if(slotOccupied(i))continue;
   var pp=slotPos(i),d=(pp.x-gx(c))*(pp.x-gx(c))+(pp.z-gz(r))*(pp.z-gz(r));if(d<bd){bd=d;best=i;}}
@@ -1082,7 +1116,7 @@ $("stratBtn").onclick=function(){if(!selTower)return;
  $("stratBtn").textContent=STRATS[selTower.strategy];beep(760,.06,"sine",.04);};
 
 // ---------- 波次 ----------
-function startWave(){if(!G.playing||G.over||(G.wave>=12&&!G.endless))return;if(G.wave===0&&G.towers.length>=3&&!G.ringTurned){toast("请先转环一次：点 ⟲ ⟳ 把射界对准来敌","#ffd166");return;}
+function startWave(){if(!G.playing||G.over||(G.wave>=12&&!G.endless))return; // v9: 转环只强提示不硬卡
  if(G.wave===0&&G.towers.length===0&&!startWave._warned){startWave._warned=true;
   toast("还没建塔！先在星环上建塔，或再点一次开波","#ff8fb0");beep(220,.15,"square",.06);return;}
  if(G.waveActive){var remain=G.enemies.length+G.spawnQueue.length;
@@ -1103,7 +1137,7 @@ var dens=DIFFS[G.diff||"normal"].density||1; // 难度密度系数
  crystalSay(G.wave===12?CRYSTAL_LINES.boss:WHISPERS[Math.min(11,G.wave-1)]);
  waveSweep(G.wave===12);
  G.event=G.wave===6?"gold":(G.wave===10?"swift":null);
- if(G.event==="gold")setTimeout(function(){toast("金币雨波：奖励翻倍！","#ffd166")},1600);
+ if(G.event==="gold")setTimeout(function(){toast("金币雨波：击杀奖励 +20%！","#ffd166")},1600);
  if(G.event==="swift")setTimeout(function(){toast("疾风波：敌人加速 15%！","#7ad7ff")},1600);
  ring.material.emissive.setHex(G.wave===12?0xcc1144:0x7b3fe4);disc.material.color.setHex(G.wave===12?0xff3d7e:0x8a5cff);
  beep(392,.15,"triangle",.07,"wave");setTimeout(function(){beep(587,.18,"triangle",.07,"wave2")},140);
@@ -1111,12 +1145,12 @@ var dens=DIFFS[G.diff||"normal"].density||1; // 难度密度系数
  syncUI();}
 $("waveBtn").onclick=startWave;
 function spawnEnemy(type){
- var def=ENEMIES[type],hpMul=(1+(G.wave-1)*TUNING.hpA+(G.wave>=9?(G.wave-8)*(type==="boss"?.52:TUNING.hpB):0))*(G.diffHp||1);
+ var def=ENEMIES[type],hpMul=(1+(G.wave-1)*TUNING.hpA+(G.wave>=9?(G.wave-8)*(type==="boss"?.45:TUNING.hpB):0))*(G.diffHp||1);
  var mesh=makeEnemyMesh(type);scene.add(mesh);
  var shieldMax=type==="boss"?def.hp*hpMul*.5:(type==="tank"?def.hp*hpMul*.25:0); // Boss50%护盾/坦克25%护盾
  var e={type:type,mesh:mesh,dist:0,hp:def.hp*hpMul,maxHp:def.hp*hpMul,shield:shieldMax,shieldMax:shieldMax,
   splitter:type==="grunt"&&G.wave>=5&&Math.random()<.3,healT:1.2,kx:0,kz:0,kt:0,dying:0,
-  speed:def.speed*(1+G.wave*.009)*(0.94+Math.random()*.12)*(G.event==="swift"?1.15:1),reward:Math.max(1,Math.round(def.reward*TUNING.rewardMul*(1+G.wave*.02)*(G.diffReward||1)*(G.event==="gold"?2:1))),
+  speed:def.speed*(1+G.wave*.009)*(0.94+Math.random()*.12)*(G.event==="swift"?1.15:1),reward:Math.max(1,Math.round(def.reward*TUNING.rewardMul*waveRewardMul(G.wave)*(1+G.wave*.02)*(G.diffReward||1)*(G.event==="gold"?1.2:1))),
   dmg:def.dmg,slowUntil:0,slowFactor:1,dead:false,bob:Math.random()*6,age:0,flash:0,baseEmissive:null};
  if(shieldMax>0&&mesh.userData.shieldRing)mesh.userData.shieldRing.visible=true;
  if(type==="boss"){ // v6 Boss 出场：门洞爆闪+冲击波+震屏+慢镜半拍
@@ -1201,7 +1235,7 @@ function step(dt){
     toast("Boss 召唤小怪！","#ff8fb0");}}
   e.dist+=e.speed*surge*(slowed?e.slowFactor:1)*dt;
   if(e.dist>=totalLen-.4){ // 漏怪
-   G.lives-=e.dmg;G.leakedThisWave=(G.leakedThisWave||0)+1;G.leaked=(G.leaked||0)+e.dmg;G.leakCount=(G.leakCount||0)+(e.type==="boss"?2:1);e.dead=true;
+   G.lives-=e.dmg;G.leakedThisWave=(G.leakedThisWave||0)+1;G.leaked=(G.leaked||0)+e.dmg;G.leakCount=(G.leakCount||0)+(e.type==="boss"?2:1);G.leaksByType=G.leaksByType||{};G.leaksByType[e.type]=(G.leaksByType[e.type]||0)+1;e.dead=true;
    var rf=$("redflash");rf.style.opacity=1;setTimeout(function(){rf.style.opacity=0},120);disposeMesh(e.mesh);G.enemies.splice(i,1);
    burst(crystal.position.clone().setY(1.6),0xff5c7a,26,3.4,.7,1.3);
    gem.material.emissive.setHex(G.lives<=6?0xcc2244:(G.lives<=12?0xcc7722:0x1f9fd8));
@@ -1372,10 +1406,15 @@ function endGame(win){if(G.over)return;G.over=true;G.waveActive=false;
  var grade=!win?"—":((G.leakCount||0)===0?"S":((G.leakCount||0)<=2?"A":((G.leakCount||0)<=5?"B":"C"))); // 评级按漏怪数，Boss计2漏
  var durSec=G.startMs?Math.round((performance.now()-G.startMs)/1000):0;
  G.durSec=durSec;G.grade=grade;
- $("endSub").innerHTML=(win?"评级 <b style='font-size:26px;color:#ffd166'>"+grade+"</b><br>":"")+
-  "守到第 "+G.wave+" 波 · 击杀 "+G.kills+" · 用时 "+Math.floor(durSec/60)+"分"+(durSec%60)+"秒<br>完美波 "+(G.perfectWaves||0)+" · 最高连开 ×"+(G.maxChain||0)+" · 漏怪 "+(G.leakCount||0)+" · 累计赚取 "+G.earned+"金 · 剩余生命 "+G.lives+"<br>"+
-  (win?(grade==="S"?"<i>星环未损一环——噬星者退回了深空。</i>":"<i>环上留着伤痕，但星核还在发光。</i>"):"<i>星环碎裂，星尘散入夜空……转环，再战。</i>")+
-  "<br><small>种子 "+SEED+" · "+MAPS[CURMAP].name+" · 防线码 "+defenseCode()+"</small>";
+ var _leakNames={grunt:"刺球",runner:"疾行",tank:"坦克",medic:"治疗",boss:"Boss"};
+ var _lb=G.leaksByType||{},_leakKeys=Object.keys(_leakNames).filter(function(k){return _lb[k]>0;});
+ $("endBig").innerHTML=win?"守住了 <b>12</b> 波":"撑到第 <b>"+G.wave+"</b> 波";
+ $("endStats").textContent="击杀 "+G.kills+(win?" · 评级 "+grade:"")+" · 用时 "+Math.floor(durSec/60)+"分"+(durSec%60)+"秒";
+ $("endLeaks").innerHTML=_leakKeys.length?("漏怪明细<br>"+_leakKeys.map(function(k){return "<span class='leakChip'>"+_leakNames[k]+" × "+_lb[k]+"</span>";}).join("")):"<span class='leakNone'>零漏怪 · 星环未损一环</span>";
+ $("endSeed").textContent="种子 "+SEED;
+ $("endSub").innerHTML="完美波 "+(G.perfectWaves||0)+" · 最高连开 ×"+(G.maxChain||0)+" · 累计赚取 "+G.earned+"金 · 剩余生命 "+G.lives+"<br>"+
+  (win?(grade==="S"?"<i>噬星者退回了深空。</i>":"<i>环上留着伤痕，但星核还在发光。</i>"):"<i>星环碎裂，星尘散入夜空……转环，再战。</i>")+
+  "<br>"+MAPS[CURMAP].name+" · 防线码 "+defenseCode();
  $("end").classList.remove("hidden");$("endlessBtn").classList.toggle("hidden",!win);syncUI();
  if(win){for(var fw=0;fw<5;fw++)(function(fw){setTimeout(function(){
    burst(new THREE.Vector3((Math.random()-.5)*16,6+Math.random()*4,(Math.random()-.5)*12),
@@ -1392,8 +1431,8 @@ function reset(){
  G.fx.forEach(function(p){scene.remove(p.m)});G.fx=[];
  G.gold=DIFFS[G.diff||"normal"].gold;G.lives=DIFFS[G.diff||"normal"].lives;G.shakeAmp=0;G.shakeT=0;G.hitstop=0;G.introT=0;
  dmgActive.forEach(function(d){scene.remove(d.sp);dmgPool.push(d.sp);});dmgActive.length=0;G.endless=false;G.chain=0;G.maxChain=0;G.boltCd=0;G.startMs=0;G.slowmo=0;RING.angle=0;RING.target=0;layoutRing();$("shareBox").innerHTML="";G.leaked=0;G.leakCount=0;G.perfectWaves=0;G.wave=0;G.over=false;G.paused=false;G.speed=1;
- G.towers=[];recomputeResonance();G.enemies=[];G.projs=[];G.parts=[];G.fx=[];G.spawnQueue=[];G.waveActive=false;G.kills=0;G.earned=0;
- selTower=null;$("end").classList.add("hidden");gem.material.emissive.setHex(0x1f9fd8);syncUI();}
+ G.towers=[];G.leaksByType={};recomputeResonance();G.enemies=[];G.projs=[];G.parts=[];G.fx=[];G.spawnQueue=[];G.waveActive=false;G.kills=0;G.earned=0;
+ selTower=null;$("end").classList.add("hidden");gem.material.emissive.setHex(0x1f9fd8);placeStarterTowers();syncUI();}
 
 function makeShareImage(){
  var cv=document.createElement("canvas");cv.width=900;cv.height=1280;var x=cv.getContext("2d");
@@ -1421,7 +1460,8 @@ function makeShareImage(){
  x.font="700 38px 'PingFang SC','Microsoft YaHei',sans-serif";x.fillStyle="#eef2ff";
  var ds=G.durSec||0;
  x.fillText("击杀 "+G.kills+" · 用时 "+Math.floor(ds/60)+"分"+(ds%60)+"秒 · 最高连开 ×"+(G.maxChain||0),450,800);
- x.fillText("完美波 "+(G.perfectWaves||0)+" · 剩余生命 "+G.lives,450,862);
+ var _ln={grunt:"刺球",runner:"疾行",tank:"坦克",medic:"治疗",boss:"Boss"},_lk=Object.keys(_ln).filter(function(k){return (G.leaksByType||{})[k]>0;});
+ x.fillText(_lk.length?("漏怪："+_lk.map(function(k){return _ln[k]+"×"+G.leaksByType[k];}).join(" · ")):"零漏怪",450,862);
  x.font="600 32px 'PingFang SC','Microsoft YaHei',sans-serif";x.fillStyle="#9fb4e8";
  x.fillText("种子 "+SEED+" · "+MAPS[CURMAP].name+" · 同种子同波次",450,950);
  x.fillText("防线码 "+defenseCode(),450,1010);
@@ -1445,9 +1485,9 @@ $("endlessBtn").onclick=function(){G.over=false;G.endless=true;$("end").classLis
  toast("无尽模式：敌人越来越强！","#ffd166");refreshNext();syncUI();};
 function loadBest(){try{return JSON.parse(localStorage.getItem("xinghuan-best")||"null")}catch(e){return null}}
 (function(){var b=loadBest();if(b&&(b.kills>0||b.win))$("bestLine").textContent=(b.win?" 已通关（"+({easy:"简单",normal:"普通",hard:"困难"})[b.diff||"normal"]+"）":"最佳：守到第 "+b.wave+" 波")+" · 击杀 "+b.kills+(b.win?" · 漏怪 "+(b.leaks||0):"");})();
-var DIFFS={easy:{hp:.78,reward:1.1,gold:280,lives:25,density:.85,label:"简单"},
- normal:{hp:1,reward:1,gold:240,lives:20,density:1,label:"普通"},
- hard:{hp:1.20,reward:1.2,gold:225,lives:15,density:1.10,label:"困难"}};
+var DIFFS={easy:{hp:.78,reward:1.1,gold:190,lives:25,density:.85,label:"简单"},
+ normal:{hp:1,reward:1,gold:150,lives:20,density:1,label:"普通"},
+ hard:{hp:1.20,reward:1.2,gold:140,lives:15,density:1.10,label:"困难"}}; // v9 开局金下调：已预置速射+寒冰两座塔
 G.diff="normal";
 document.querySelectorAll(".diffbtn").forEach(function(b){b.onclick=function(){
  document.querySelectorAll(".diffbtn").forEach(function(x){x.classList.remove("sel")});b.classList.add("sel");
@@ -1468,7 +1508,7 @@ $("qualityBtn").onclick=function(){qualityHigh=!qualityHigh;
 };
 $("camBtn").onclick=function(){cam.az=.62;cam.pol=.88;fitDist();applyCam();};
 addEventListener("keydown",function(ev){if(!G.playing)return;var k=ev.key.toLowerCase();
- if(k==="1"||k==="2"||k==="3"){selType=["blaster","cannon","frost"][+k-1];selTower=null;if(coachStep===0)coachShow(1);syncUI();}
+ if(k==="1"||k==="2"||k==="3"){selType=["blaster","cannon","frost"][+k-1];selTower=null;syncUI();}
  else if(k===" "){ev.preventDefault();if(G.waveActive){G.paused=!G.paused;syncUI();}else startWave();}
  else if(k==="f")$("speedBtn").onclick();
  else if(k==="p"){G.paused=!G.paused;syncUI();}
@@ -1504,9 +1544,7 @@ addEventListener("keydown",function(ev){if(!G.playing)return;var k=ev.key.toLowe
  $("setReduceMotion").onchange=function(){SETTINGS.reduceMotion=this.checked;saveSettings();applyReduceMotion();};
  $("setFontScale").value=String(SETTINGS.fontScale);
  $("setFontScale").onchange=function(){SETTINGS.fontScale=+this.value;saveSettings();applyFontScale();};
- $("setLang").value=SETTINGS.lang;
- $("setLang").onchange=function(){SETTINGS.lang=this.value;saveSettings();applyLang();};
- applyFontScale();applyReduceMotion();applyLang();
+ applyFontScale();applyReduceMotion();
 })();
 
 // ---------- BGM：4小节loop，BPM 92→120，Boss三层 ----------
@@ -1549,7 +1587,7 @@ window.__bgmTempo=function(){}; // 速度在tick里按波次动态算
 
 // ---------- 首局教学 ----------
 var coachStep=-1;
-var COACH=["① 点下方塔卡选塔（速射便宜，看伤害/射速）","② 点星环上的空槽建造，先建 3 座","③ 点 ⟲ ⟳ 转环，把塔的射界对准来敌方向"];
+var COACH=["已送你 2 座塔（速射+寒冰）在星环上，点「开始第 1 波」就能开打","试试 ⟲ ⟳ 转环：塔跟着环转，射界对准来敌方向（可跳过）","有金币时点下方塔卡，再点星环空槽加塔；相邻塔有星链共鸣"];
 function coachShow(i){coachStep=i;var c=$("coach");
  if(i<0||i>=COACH.length){c.style.display="none";coachStep=-1;
   try{localStorage.setItem("xinghuan-coach","1");}catch(e){}return;}
@@ -1620,7 +1658,7 @@ el.addEventListener("pointerup",function(ev){
  if(downInfo&&ev.pointerId===downInfo.id&&!downInfo.moved&&performance.now()-downInfo.t<600&&G.playing&&!G.over){
   var sl3=pickSlot(ev.clientX,ev.clientY),tw3=sl3>=0?towerAtSlot(sl3):null;
   if(tw3){selTower=tw3;beep(700,.05,"sine",.04);syncUI();}
-  else if(sl3>=0){if(buildOnSlot(sl3,selType)){if(coachStep===1)coachShow(2);showResPreview(sl3);syncUI();}
+  else if(sl3>=0){if(buildOnSlot(sl3,selType)){if(coachStep===2)coachShow(-1);showResPreview(sl3);syncUI();}
    else toast(G.gold<TOWERS[selType].cost?" 金币不够，还差 "+(TOWERS[selType].cost-G.gold):"槽位被占","#ff8fb0");}
   else{selTower=null;syncUI();}}
  if(downInfo&&ev.pointerId===downInfo.id)downInfo=null;});
@@ -1828,7 +1866,7 @@ function renderCodex(){var rows=Object.keys(ENEMIES).map(function(k){var d=ENEMI
  "<table><tr><th>敌人</th><th>基础HP</th><th>速度</th><th>赏金</th><th>漏怪伤害</th><th>特性</th></tr>"+rows+"</table>"+
  "<p style='line-height:1.8;font-size:14px'><b>克制：</b>速射打疾行+30%、连击每层+4%（上限+40%）；重炮打减速目标+25%（碎冰共鸣+30%）；坦克吃非重炮-30%。<br>"+
  "<b>星链共鸣（环上相邻）：</b>同型超频攻速+12%/邻（上限+36%）；速射+重炮=穿甲（25%穿透2敌50%伤）；寒冰+重炮=碎冰（对减速+30%并刷新减速）；速射+寒冰=霜矢（20%附带20%减速0.8s）。<br>"+
- "<b>经济：</b>提前连开奖励递增、完美波与存金利息（3%，上限12）；评级按漏怪数：0漏S、1-2漏A、3-5漏B、6+漏C（Boss计2漏）。</p>"+
+ "<b>经济：</b>提前连开奖励递增、完美波与存金利息（2%，上限8）；第4-8波击杀金系数收紧（0.88/0.82/0.72/0.76/0.76），第6波金币雨+20%；评级按漏怪数：0漏S、1-2漏A、3-5漏B、6+漏C（Boss计2漏）。</p>"+
  "<div class='closeRow'><button class='bigbtn' id='codexClose' style='font-size:16px;padding:10px 34px'>关闭</button></div>";
  $("codexClose").onclick=function(){$("codex").style.display="none";};}
 $("codexBtn").onclick=function(){renderCodex();$("codex").style.display="flex";};
@@ -1861,25 +1899,14 @@ function applyColorblind(){G.enemies.forEach(function(e){var bd=e.mesh.userData.
 function applyReduceMotion(){document.body.classList.toggle("reduce-motion",SETTINGS.reduceMotion);
  if(SETTINGS.reduceMotion){SETTINGS.shake=false;var cb=$("setShake");if(cb)cb.checked=false;}}
 function applyFontScale(){document.documentElement.style.setProperty("--fs",SETTINGS.fontScale);}
-var I18N={en:{sub:"3D Tower Defense · Guard the Star Core",start:"Start Defense",
- rules:"<b>Pick a tower → tap an empty ring slot to build</b> (build 3 first)<br>Tap ⟲ ⟳ to rotate the ring and aim<br>Adjacent towers trigger <b>resonance</b> · Survive 12 waves + Boss"}};
-function applyLang(){var en=SETTINGS.lang==="en";
- var sub=document.querySelector("#cover .sub"),rules=document.querySelector("#cover .rules");
- if(en){sub.textContent=I18N.en.sub;rules.innerHTML=I18N.en.rules;$("startBtn").textContent=I18N.en.start;}
- else{sub.textContent="3D 塔防守家 · 守住星核水晶";
-  rules.innerHTML="<b>选塔 → 点星环空槽建造</b>，先建 3 座<br>点 ⟲ ⟳ 转环，把射界对准来敌<br>相邻塔触发<b>星链共鸣</b> · 守住 12 波与 Boss";
-  $("startBtn").textContent="开始守卫";}
- var lb=$("langBtn2");if(lb)lb.textContent=en?"中文":"EN";
- document.documentElement.lang=en?"en":"zh-CN";}
-$("langBtn2").onclick=function(){SETTINGS.lang=SETTINGS.lang==="en"?"zh":"en";
- saveSettings();var sel=$("setLang");if(sel)sel.value=SETTINGS.lang;applyLang();};
-recomputeResonance();
+// v9: Language/English 选项已移除（全译需覆盖上百条动态文案，半译状态比没有更差），界面固定中文
+recomputeResonance();placeStarterTowers(); // v9: 须等共鸣线定义完再放预置塔
 
 // 测试钩子（仅 ?debug=1 暴露）
 if(/[?&]debug=1/.test(location.search))window.__td={G:G,TUNING:TUNING,renderer:renderer,scene:scene,
  resonanceFor:resonanceFor,applyMap:applyMap,defenseCode:defenseCode,renderCodex:renderCodex,
  drawCalls:function(){return renderer.info.render.calls;},build:buildTower,buildSlot:buildOnSlot,upgrade:upgradeTower,startWave:startWave,spawn:spawnEnemy,reset:reset,
- rotate:rotateRing,RING:RING,slotPos:slotPos,bolt:castBolt,share:makeShareImage,
+ rotate:rotateRing,RING:RING,slotPos:slotPos,bolt:castBolt,share:makeShareImage,endGame:endGame,placeStarterTowers:placeStarterTowers,waveRewardMul:waveRewardMul,
  setSeed:function(sd){SEED=sd;srand(sd);refreshNext();},
  earlyBonus:earlyBonusNext,layoutRing:layoutRing,
  SETTINGS:SETTINGS,damage:damage,addShake:addShake,spawnDmgNum:spawnDmgNum,DIFFS:DIFFS,step:function(sec){var n=Math.round(sec*20);for(var i=0;i<n;i++)step(.05);return this.state();},stepRaw:function(dt){step(dt);},
